@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PT 케이스북</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="PT 케이스북">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1E6B58">
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; height: 100%; background: #F3F5F3; color: #18201D; }
+  @media (prefers-color-scheme: dark) { html, body { background: #111513; color: #E5EBE8; } a { color: #5BC0A2; } }
+  body { display: grid; place-items: center; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; padding: 16px; box-sizing: border-box; text-align: center; }
+  img { width: 88px; height: 88px; border-radius: 20px; }
+  a { color: #1E6B58; font-weight: 600; }
+</style>
+</head>
+<body>
+<div>
+  <img src="apple-touch-icon.png" alt="">
+  <p><b>PT 케이스북</b></p>
+  <p><a id="go" href="https://claude.ai/artifact/73w55j4ssfTdC4B1zyuDDc">케이스북 열기</a></p>
+  <p id="hint" style="font-size:13px;opacity:.7">아이폰: 공유 → 홈 화면에 추가</p>
+</div>
+<script>
+  // Launched from the home-screen icon: go straight to the casebook.
+  // Opened in a normal browser tab: stay here so "홈 화면에 추가" picks up this page's icon.
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (standalone) {
+    document.getElementById("hint").hidden = true;
+    location.replace(document.getElementById("go").href);
+  }
+</script>
+</body>
+</html>
