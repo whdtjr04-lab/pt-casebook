@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="독서 노트">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2b1d16">
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; height: 100%; background: #ffffff; color: #1c1714; }
+  @media (prefers-color-scheme: dark) { html, body { background: #17120f; color: #f1ebe6; } a { color: #ff7a5f; } }
+  body { display: grid; place-items: center; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; padding: 16px; box-sizing: border-box; text-align: center; }
+  img { width: 88px; height: 88px; border-radius: 20px; }
+  a { color: #e8553a; font-weight: 600; }
+</style>
+</head>
+<body>
+<div>
+  <img src="apple-touch-icon.png" alt="">
+  <p><b>독서 노트</b></p>
+  <p><a id="go" href="https://claude.ai/artifact/3SdTgqemSeuFKR9bsohAVg">독서 노트 열기</a></p>
+  <p id="hint" style="font-size:13px;opacity:.7">아이폰: 공유 → 홈 화면에 추가</p>
+</div>
+<script>
+  // 홈 화면 아이콘으로 열면 바로 독서 노트로 이동하고,
+  // 브라우저에서 열면 이 페이지에 머물러서 "홈 화면에 추가"가 이 아이콘을 쓰게 합니다.
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (standalone) {
+    document.getElementById("hint").hidden = true;
+    location.replace(document.getElementById("go").href);
+  }
+</script>
+</body>
+</html>
